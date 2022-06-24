@@ -1,7 +1,5 @@
 Used by millions of websites, [Akismet](https://akismet.com) filters out hundreds of millions of spam comments from the Web every day.
-Add Akismet to your [PHP](https://www.php.net) applications so you don't have to worry about spam again.
-
-> WARNING: this package is **abandoned** and no longer maintained.
+Add Akismet to your [Haxe](https://haxe.org) applications so you don't have to worry about spam again.
 
 ## Quick start
 
@@ -9,7 +7,7 @@ Add Akismet to your [PHP](https://www.php.net) applications so you don't have to
 The Akismet service requires an API key. If you are not already registered, [sign up for an Akismet account](https://akismet.com/development).
 
 ### Get the library
-Install the latest version of **Akismet for PHP** with [Composer](https://getcomposer.org):
+Install the latest version of **Akismet for PHP** with [Composer](https://getcomposer.org) package manager:
 
 ```shell
 composer require cedx/akismet
@@ -29,4 +27,4 @@ Before integrating this library into your application, you should [test your API
 ## See also
 - [API reference](https://cedx.github.io/akismet.php)
 - [Packagist package](https://packagist.org/packages/cedx/akismet)
-- [Code coverage](https://coveralls.io/github/cedx/akismet.php/)
+- [Code coverage](https://app.codecov.io/gh/cedx/akismet.php)
