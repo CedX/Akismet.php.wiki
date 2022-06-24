@@ -6,13 +6,11 @@ You can verify if you're already good to go with the following commands:
 
 ```shell
 php --version
-# PHP 8.1.4 (cli) (built: Mar 16 2022 09:32:18) (NTS Visual C++ 2019 x64)
+# PHP 8.1.7 (cli) (built: Jun  7 2022 21:45:03) (NTS Visual C++ 2019 x64)
 
 composer --version
-# Composer version 2.3.3 2022-04-01 22:15:35
+# Composer version 2.3.7 2022-06-06 16:43:28
 ```
-
-> If you plan to play with the package sources, you will also need the latest version of [PowerShell](https://docs.microsoft.com/en-us/powershell).
 
 ## Installing with Composer package manager
 
@@ -32,8 +30,6 @@ use Akismet\{
   Blog,
   CheckResult,
   Client,
-  ClientException,
-  Comment,
-  CommentType
+  Comment
 };
 ```
