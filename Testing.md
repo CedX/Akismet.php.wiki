@@ -23,7 +23,7 @@ $comment = new Comment(
 
 $blog = new Blog("https://www.yourblog.com");
 $result = (new Client("123YourAPIKey", $blog))->checkComment($comment);
-print "It should be 'CheckResult::spam': {$result}";
+print "It should be 'CheckResult::spam': {$result->name}";
 ```
 
 ## Simulate a negative (not spam) result
@@ -46,7 +46,7 @@ $comment = new Comment(
 
 $blog = new Blog("https://www.yourblog.com");
 $result = (new Client("123YourAPIKey", $blog))->checkComment($comment);
-print "It should be 'CheckResult::ham': {$result}";
+print "It should be 'CheckResult::ham': {$result->name}";
 ```
 
 ## Automated testing
