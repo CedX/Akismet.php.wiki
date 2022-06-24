@@ -20,30 +20,34 @@ The user's `Comment` to be submitted, incorrectly classified as spam.
 ## Return value
 None.
 
-The method throws a `ClientException` when an error occurs.
+The method throws a `Psr\Http\Client\ClientExceptionInterface` when an error occurs.
 The exception `getMessage()` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header, about what exactly was invalid about the call.
+
+It can also throws a custom error code and message (respectively provided by the `X-akismet-alert-code` and `X-akismet-alert-msg` headers). See [Response Error Codes](https://akismet.com/development/api/#error-codes) for more information.
 
 ## Example
 
 ```php
-use Akismet\{Author, Blog, Client, ClientException, Comment};
-use Nyholm\Psr7\Uri;
+use Akismet\{Author, Blog, Client, Comment};
+use Psr\Http\Client\ClientExceptionInterface;
 
-function main(): void {
-  try {
-    $blog = new Blog(new Uri("https://www.yourblog.com"));
-    $client = new Client("123YourAPIKey", $blog);
+try {
+  $blog = new Blog("https://www.yourblog.com");
+  $client = new Client("123YourAPIKey", $blog);
 
-    $comment = (new Comment(new Author))->setContent("A valid user comment (ham)");
-    $result = $client->checkComment($comment);
-    // Got `CheckResult::isSpam`, but `CheckResult::isHam` expected.
+  $comment = new Comment(
+    content: "I'm testing out the Service API.",
+    author: new Author(
+      ipAddress: "192.168.123.456",
+      userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.0.0 Safari/537.36"
+    )
+  );
 
-    print "The comment was incorrectly classified as spam.";
-    $client->submitHam($comment);
-  }
+  $client->submitHam($comment);
+  print("The comment was successfully submitted as ham.");
+}
 
-  catch (ClientException $e) {
-    print "An error occurred: {$e->getMessage()}";
-  }
+catch (ClientExceptionInterface $e) {
+  print "An error occurred: {$e->getMessage()}";
 }
 ```
