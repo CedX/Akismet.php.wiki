@@ -24,9 +24,6 @@ The exception `getMessage()` usually includes some debug information, provided b
 use Akismet\{Blog, Client};
 use Psr\Http\Client\ClientExceptionInterface;
 
-/**
- * Verifies an Akismet API key.
- */
 try {
   $blog = new Blog("https://www.yourblog.com");
   $client = new Client("123YourAPIKey", $blog);
@@ -39,3 +36,6 @@ catch (ClientExceptionInterface $e) {
   print "An error occurred: {$e->getMessage()}";
 }
 ```
+
+See the [API reference](https://cedx.github.io/akismet.php) for detailed information
+about the `Client` and `Blog` classes, and their properties and methods.
