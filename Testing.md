@@ -27,25 +27,26 @@ print "It should be 'CheckResult::spam': {$result}";
 ```
 
 ## Simulate a negative (not spam) result
-Make a [comment check](Comment-check) API call with the `Author->getRole()` set to `"administrator"`
+Make a [comment check](Comment-check) API call with the `Author->role` set to `"administrator"`
 and all other required fields populated with typical values.
 
-The Akismet API will always return a `CheckResult::isHam` response. Any other response indicates a data or communication problem.
+The Akismet API will always return a `CheckResult::ham` response. Any other response indicates a data or communication problem.
 
 ```php
-use Akismet\{Author, Blog, Client, Comment};
-use Nyholm\Psr7\Uri;
+use Akismet\{Author, AuthorRole, Blog, Client, Comment};
 
-function main(): void {
-  $author = (new Author("127.0.0.1", "Mozilla/5.0"))->setRole("administrator");
-  $comment = (new Comment($author))->setContent("A user comment");
-    
-  $blog = new Blog(new Uri("https://www.yourblog.com"));
-  $client = new Client("123YourAPIKey", $blog);
-    
-  $result = $client->checkComment($comment);
-  print "It should be `CheckResult::isHam`: $result";
-}
+$comment = new Comment(
+  content: "A user comment.",
+  author: new Author(
+    ipAddress: "127.0.0.1",
+    role: AuthorRole::administrator->value,
+    userAgent: "Mozilla/5.0"
+  )
+);
+
+$blog = new Blog("https://www.yourblog.com");
+$result = (new Client("123YourAPIKey", $blog))->checkComment($comment);
+print "It should be 'CheckResult::ham': {$result}";
 ```
 
 ## Automated testing
