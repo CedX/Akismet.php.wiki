@@ -19,6 +19,8 @@ A `bool` value indicating whether the client's API key is valid.
 The method throws a `Psr\Http\Client\ClientExceptionInterface` when an error occurs.
 The exception `getMessage()` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header, about what exactly was invalid about the call.
 
+It can also throws a custom error code and message (respectively provided by the `X-akismet-alert-code` and `X-akismet-alert-msg` headers). See [Response Error Codes](https://akismet.com/development/api/#error-codes) for more information.
+
 ## Example
 ```php
 use Akismet\{Blog, Client};
