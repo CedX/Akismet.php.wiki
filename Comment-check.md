@@ -63,3 +63,5 @@ catch (ClientExceptionInterface $e) {
   print "An error occurred: {$e->getMessage()}";
 }
 ```
+
+See the [API reference](https://cedx.github.io/akismet.php) of this library for detailed information about the `Author` and `Comment` classes, and their properties.
