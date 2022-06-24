@@ -3,10 +3,10 @@ Often we see developers get ahead of themselves, making a few trivial API calls 
 and drawing the wrong conclusions about Akismet's accuracy.
 
 ## Simulate a positive (spam) result
-Make a [comment check](Comment-check) API call with the `Author->getName()` set to `"viagra-test-123"`
-or `Author.email` set to `"akismet-guaranteed-spam@example.com"`. Populate all other required fields with typical values.
+Make a [comment check](Comment-check) API call with the `Author->name` set to `"viagra-test-123"`
+or `Author->email` set to `"akismet-guaranteed-spam@example.com"`. Populate all other required fields with typical values.
 
-The Akismet API will always return a `CheckResult::isSpam` response to a valid request with one of those values.
+The Akismet API will always return a `CheckResult::spam` response to a valid request with one of those values.
 If you receive anything else, something is wrong in your client, data, or communications.
 
 ```php
