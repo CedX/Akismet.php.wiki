@@ -16,25 +16,26 @@ None.
 ## Return value
 A `bool` value indicating whether the client's API key is valid.
 
-The method throws a `ClientException` when an error occurs.
+The method throws a `Psr\Http\Client\ClientExceptionInterface` when an error occurs.
 The exception `getMessage()` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header, about what exactly was invalid about the call.
 
 ## Example
 ```php
-use Akismet\{Blog, Client, ClientException};
-use Nyholm\Psr7\Uri;
+use Akismet\{Blog, Client};
+use Psr\Http\Client\ClientExceptionInterface;
 
-function main(): void {
-  try {
-    $blog = new Blog(new Uri("https://www.yourblog.com"));
-    $client = new Client("123YourAPIKey", $blog);
+/**
+ * Verifies an Akismet API key.
+ */
+try {
+  $blog = new Blog("https://www.yourblog.com");
+  $client = new Client("123YourAPIKey", $blog);
 
-    $isValid = $client->verifyKey();
-    print $isValid ? "The API key is valid." : "The API key is invalid.";
-  }
+  $isValid = $client->verifyKey();
+  print $isValid ? "The API key is valid." : "The API key is invalid.";
+}
 
-  catch (ClientException $e) {
-    print "An error occurred: {$e->getMessage()}";
-  }
+catch (ClientExceptionInterface $e) {
+  print "An error occurred: {$e->getMessage()}";
 }
 ```
