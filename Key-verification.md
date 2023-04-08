@@ -39,5 +39,5 @@ catch (ClientExceptionInterface $e) {
 }
 ```
 
-See the [API reference](https://cedx.github.io/akismet.php) for detailed information
+See the [API reference](https://docs.belin.io/akismet.php) for detailed information
 about the `Client` and `Blog` classes, and their properties and methods.
