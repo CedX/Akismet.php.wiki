@@ -25,6 +25,6 @@ There are three different types of calls to [Akismet](https://akismet.com):
 Before integrating this library into your application, you should [test your API calls](Testing) to ensure a proper usage.
 
 ## See also
-- [API reference](https://cedx.github.io/akismet.php)
+- [API reference](https://docs.belin.io/akismet.php)
 - [Packagist package](https://packagist.org/packages/cedx/akismet)
 - [Code coverage](https://app.codecov.io/gh/cedx/akismet.php)
