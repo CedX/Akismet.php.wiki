@@ -8,28 +8,29 @@ Client->submitHam(Comment $comment): void
 Remember that, as explained in the [submit spam](Submit-spam) documentation, you should ensure
 that any values you're passing here match up with the original and corresponding [comment check](Comment-check) call.
 
-See the [Akismet API documentation](https://akismet.com/development/api/#submit-ham) for more information.
+See the [Akismet API documentation](https://akismet.com/developers/detailed-docs/submit-ham-false-positives) for more information.
 
 ## Parameters
 
 ### Comment **$comment**
 The user's `Comment` to be submitted, incorrectly classified as spam.
 
+> [!NOTE]
 > Ideally, it should be the same object as the one passed to the original [comment check](Comment-check) API call.
 
 ## Return value
 None.
 
-The method throws a `Psr\Http\Client\ClientExceptionInterface` when an error occurs.
+The method throws a [`RuntimeException`](https://www.php.net/manual/en/class.runtimeexception.php) when an error occurs.
 The exception `getMessage()` usually includes some debug information, provided by the `X-akismet-debug-help` HTTP header, about what exactly was invalid about the call.
 
-It can also throws a custom error code and message (respectively provided by the `X-akismet-alert-code` and `X-akismet-alert-msg` headers). See [Response Error Codes](https://akismet.com/development/api/#error-codes) for more information.
+It can also throw a custom error code and message (respectively provided by the `X-akismet-alert-code` and `X-akismet-alert-msg` headers).
+See [Response Error Codes](https://akismet.com/developers/detailed-docs/errors) for more information.
 
 ## Example
 
 ```php
-use Akismet\{Author, Blog, Client, Comment};
-use Psr\Http\Client\ClientExceptionInterface;
+use akismet\{Author, Blog, Client, Comment};
 
 try {
   $blog = new Blog("https://www.yourblog.com");
@@ -39,15 +40,14 @@ try {
     content: "I'm testing out the Service API.",
     author: new Author(
       ipAddress: "192.168.123.456",
-      userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.0.0 Safari/537.36"
+      userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36 Edg/126.0.0.0"
     )
   );
 
   $client->submitHam($comment);
   print("The comment was successfully submitted as ham.");
 }
-
-catch (ClientExceptionInterface $e) {
+catch (RuntimeException $e) {
   print "An error occurred: {$e->getMessage()}";
 }
 ```
