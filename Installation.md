@@ -6,10 +6,10 @@ You can verify if you're already good to go with the following commands:
 
 ```shell
 php --version
-# PHP 8.3.8 (cli) (built: Jun  4 2024 18:52:26) (NTS Visual C++ 2019 x64)
+# PHP 8.3.11 (cli) (built: Aug 27 2024 21:28:35) (NTS Visual C++ 2019 x64)
 
 composer --version
-# Composer version 2.7.7 2024-06-10 22:11:12
+# Composer version 2.7.8 2024-08-22 15:28:36
 ```
 
 ## Installing with Composer package manager
