@@ -22,7 +22,7 @@ $comment = new Comment(
 );
 
 $blog = new Blog("https://www.yourblog.com");
-$result = (new Client("123YourAPIKey", $blog))->checkComment($comment);
+$result = new Client("123YourAPIKey", $blog)->checkComment($comment);
 print "It should be 'CheckResult::spam': {$result->name}";
 ```
 
@@ -45,7 +45,7 @@ $comment = new Comment(
 );
 
 $blog = new Blog("https://www.yourblog.com");
-$result = (new Client("123YourAPIKey", $blog))->checkComment($comment);
+$result = new Client("123YourAPIKey", $blog)->checkComment($comment);
 print "It should be 'CheckResult::ham': {$result->name}";
 ```
 
