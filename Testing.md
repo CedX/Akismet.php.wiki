@@ -39,7 +39,7 @@ $comment = new Comment(
   content: "A user comment.",
   author: new Author(
     ipAddress: "127.0.0.1",
-    role: AuthorRole::administrator->value,
+    role: AuthorRole::Administrator->value,
     userAgent: "Mozilla/5.0"
   )
 );
