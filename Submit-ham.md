@@ -45,7 +45,7 @@ try {
   );
 
   $client->submitHam($comment);
-  print("The comment was successfully submitted as ham.");
+  print "The comment was successfully submitted as ham.";
 }
 catch (RuntimeException $e) {
   print "An error occurred: {$e->getMessage()}";
