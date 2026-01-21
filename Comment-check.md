@@ -48,7 +48,7 @@ try {
     date: new DateTime,
     content: "A user comment.",
     referrer: "https://github.com/cedx/akismet.php",
-    type: CommentType::contactForm->value
+    type: CommentType::ContactForm->value
   );
 
   $blog = new Blog(
@@ -58,7 +58,7 @@ try {
   );
 
   $result = new Client("123YourAPIKey", $blog)->checkComment($comment);
-  print $result == CheckResult::ham ? "The comment is ham." : "The comment is spam.";
+  print $result == CheckResult::Ham ? "The comment is ham." : "The comment is spam.";
 }
 catch (RuntimeException $e) {
   print "An error occurred: {$e->getMessage()}";
