@@ -32,7 +32,7 @@ See [Response Error Codes](https://akismet.com/developers/detailed-docs/errors) 
 ## Example
 
 ```php
-use akismet\{Author, Blog, CheckResult, Client, Comment, CommentType};
+use Belin\Akismet\{Author, Blog, CheckResult, Client, Comment, CommentType};
 
 try {
   $author = new Author(
