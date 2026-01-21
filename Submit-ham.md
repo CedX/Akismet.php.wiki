@@ -30,7 +30,7 @@ See [Response Error Codes](https://akismet.com/developers/detailed-docs/errors) 
 ## Example
 
 ```php
-use akismet\{Author, Blog, Client, Comment};
+use Belin\Akismet\{Author, Blog, Client, Comment};
 
 try {
   $blog = new Blog("https://www.yourblog.com");
