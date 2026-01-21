@@ -6,10 +6,10 @@ You can verify if you're already good to go with the following commands:
 
 ```shell
 php --version
-# PHP 8.3.11 (cli) (built: Aug 27 2024 21:28:35) (NTS Visual C++ 2019 x64)
+# PHP 8.5.2 (cli) (built: Jan 13 2026 21:54:54) (NTS Visual C++ 2022 x64)
 
 composer --version
-# Composer version 2.7.8 2024-08-22 15:28:36
+# Composer version 2.9.3 2025-12-30 13:40:17
 ```
 
 ## Installing with Composer package manager
@@ -25,7 +25,7 @@ composer require cedx/akismet
 Now in your [PHP](https://www.php.net) code, you can use:
 
 ```php
-use akismet\{
+use Belin\Akismet\{
   Author,
   Blog,
   CheckResult,
