@@ -6,7 +6,7 @@ and drawing the wrong conclusions about Akismet's accuracy.
 Make a [comment check](Comment-check) API call with the `Author->name` set to `"viagra-test-123"`
 or `Author->email` set to `"akismet-guaranteed-spam@example.com"`. Populate all other required fields with typical values.
 
-The Akismet API will always return a `CheckResult::spam` response to a valid request with one of those values.
+The Akismet API will always return a `CheckResult::Spam` response to a valid request with one of those values.
 If you receive anything else, something is wrong in your client, data, or communications.
 
 ```php
@@ -23,14 +23,14 @@ $comment = new Comment(
 
 $blog = new Blog("https://www.yourblog.com");
 $result = new Client("123YourAPIKey", $blog)->checkComment($comment);
-print "It should be 'CheckResult::spam': {$result->name}";
+print "It should be 'CheckResult::Spam': {$result->name}";
 ```
 
 ## Simulate a negative result (ham)
 Make a [comment check](Comment-check) API call with the `Author->role` set to `"administrator"`
 and all other required fields populated with typical values.
 
-The Akismet API will always return a `CheckResult::ham` response. Any other response indicates a data or communication problem.
+The Akismet API will always return a `CheckResult::Ham` response. Any other response indicates a data or communication problem.
 
 ```php
 use Belin\Akismet\{Author, AuthorRole, Blog, Client, Comment};
@@ -46,7 +46,7 @@ $comment = new Comment(
 
 $blog = new Blog("https://www.yourblog.com");
 $result = new Client("123YourAPIKey", $blog)->checkComment($comment);
-print "It should be 'CheckResult::ham': {$result->name}";
+print "It should be 'CheckResult::Ham': {$result->name}";
 ```
 
 ## Automated testing
